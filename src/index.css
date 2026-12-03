@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+@custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
+
+/* `static` keeps every token emitted on :root so components can read them with var() in arbitrary values. */
+@theme static {
+  /* Colour */
+  --color-ink: #0b0a09;
+  --color-surface: #151311;
+  --color-raised: #1e1b18;
+  --color-bone: #f2ede4;
+  --color-mute: #a39a8c;
+  --color-brass: #c8a15a;
+  --color-rec: #d9553b;
+  --color-paper: #efe9df;
+  --color-paper-ink: #14110e;
+  --color-paper-mute: #5e574d;
+  --color-line: rgba(242, 237, 228, 0.14);
+  --color-line-strong: rgba(200, 161, 90, 0.5);
+  --color-paper-line: rgba(20, 17, 14, 0.16);
+  --color-scrim: rgba(11, 10, 9, 0.72);
+
+  /* Families */
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Fluid type scale: text-hero … text-button */
+  --text-hero: clamp(4.5rem, 21vw, 17rem);
+  --text-hero--line-height: 0.84;
+  --text-hero--letter-spacing: -0.045em;
+  --text-display: clamp(3rem, 11vw, 10rem);
+  --text-display--line-height: 0.92;
+  --text-display--letter-spacing: -0.035em;
+  --text-h2: clamp(2.5rem, 7vw, 6.5rem);
+  --text-h2--line-height: 0.95;
+  --text-h2--letter-spacing: -0.03em;
+  --text-index: clamp(2rem, 6vw, 5rem);
+  --text-index--line-height: 1;
+  --text-index--letter-spacing: -0.03em;
+  --text-h3: clamp(1.625rem, 3vw, 2.5rem);
+  --text-h3--line-height: 1.05;
+  --text-h3--letter-spacing: -0.02em;
+  --text-lead: clamp(1.5rem, 3.4vw, 3.25rem);
+  --text-lead--line-height: 1.18;
+  --text-lead--letter-spacing: -0.015em;
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: 0em;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-mono: clamp(0.6875rem, 0.65rem + 0.15vw, 0.75rem);
+  --text-mono--line-height: 1.4;
+  --text-mono--letter-spacing: 0.14em;
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1.2;
+  --text-button--letter-spacing: 0.01em;
+  --text-button--font-weight: 600;
+
+  /* Spacing rhythm (gutter is overridden per breakpoint below) */
+  --spacing-gutter: 1.25rem;
+  --spacing-section: clamp(4.5rem, 14vw, 11rem);
+  --spacing-vgap: clamp(3rem, 6vw, 5rem);
+  --container-page: 1440px;
+
+  /* Radii */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-card: 1.5rem;
+  --radius-card-inner: calc(1.5rem - 0.375rem);
+  --radius-pill: 9999px;
+
+  /* Shadow (the only one) */
+  --shadow-float: 0 30px 80px -40px rgba(0, 0, 0, 0.55);
+
+  /* Z-index layers: z-base … z-skip */
+  --z-index-base: 0;
+  --z-index-raised: 10;
+  --z-index-sticky: 20;
+  --z-index-fab: 30;
+  --z-index-nav: 40;
+  --z-index-menu: 50;
+  --z-index-lightbox: 55;
+  --z-index-grain: 60;
+  --z-index-cursor: 70;
+  --z-index-intro: 80;
+  --z-index-skip: 90;
+
+  /* Easing: ease-expo / ease-shutter / ease-soft / ease-island */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-shutter: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-island: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Durations: raw --dur-* plus duration-* utilities */
+  --dur-micro: 240ms;
+  --dur-short: 400ms;
+  --dur-ui: 500ms;
+  --dur-text: 900ms;
+  --dur-shutter: 900ms;
+  --dur-image: 1200ms;
+  --dur-image-inner: 1600ms;
+  --dur-tap: 120ms;
+  --transition-duration-micro: 240ms;
+  --transition-duration-short: 400ms;
+  --transition-duration-ui: 500ms;
+  --transition-duration-text: 900ms;
+  --transition-duration-shutter: 900ms;
+  --transition-duration-image: 1200ms;
+  --transition-duration-image-inner: 1600ms;
+  --transition-duration-tap: 120ms;
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-brass);
+    --scrim: linear-gradient(to top, var(--color-scrim) 0%, rgba(11, 10, 9, 0.25) 45%, transparent 75%);
+    color-scheme: dark;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --spacing-gutter: 2.5rem;
+    }
+  }
+
+  @media (min-width: 80rem) {
+    :root {
+      --spacing-gutter: 4rem;
+    }
+  }
+
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    /* Fraunces axes; other families ignore unknown axes. */
+    font-variation-settings: "SOFT" 50, "WONK" 0;
+    font-optical-sizing: auto;
+    hyphens: none;
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    font-weight: inherit;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+
+  /* Programmatic focus targets (sections reached by anchors) must not draw a ring. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  /* Lenis recommended CSS */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent],
+  .lenis [data-lenis-prevent-wheel],
+  .lenis [data-lenis-prevent-touch],
+  .lenis [data-lenis-prevent-vertical],
+  .lenis [data-lenis-prevent-horizontal] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  .lenis.lenis-autoToggle {
+    transition-property: overflow;
+    transition-duration: 1ms;
+    transition-behavior: allow-discrete;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: var(--z-index-skip);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: var(--text-small);
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+    outline-color: var(--color-bone);
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-index-grain);
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  .img-grade {
+    filter: saturate(0.9) contrast(1.03) brightness(0.96);
+  }
+
+  .img-mono {
+    filter: grayscale(1) contrast(1.05);
+  }
+
+  /* For photos with a lifted, faded black point: pulls the blacks down to sit with the warm ink page. */
+  .img-deep {
+    filter: saturate(0.8) sepia(0.18) contrast(1.18) brightness(0.88);
+  }
+}
+
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1rem;
+
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility mono-caps {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: var(--text-mono--line-height);
+  letter-spacing: var(--text-mono--letter-spacing);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility tone-paper {
+  --focus-ring: var(--color-paper-ink);
+  color: var(--color-paper-ink);
+}
+
+@utility scrim-bottom {
+  background-image: var(--scrim);
+}
